@@ -33,7 +33,6 @@
     background:var(--orange);color:#fff;padding:15px 20px;width:100%;display:block;
     text-align:center;text-decoration:none;
   }
-  button:hover,.btn:hover{filter:brightness(.93)}
   button:focus-visible,.btn:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--brown);outline-offset:3px}
   button.ghost{background:transparent;color:var(--brown);border:2px solid var(--brown)}
   .gallery{
@@ -66,7 +65,10 @@
     background:#fff;color:var(--brown);border:3px solid var(--brown);border-radius:14px;
     padding:18px 10px;font:800 1.15rem var(--slab);
   }
-  .name:hover{background:#fff3ec;filter:none}
+  @media (hover:hover) and (pointer:fine){
+    button:hover,.btn:hover{filter:brightness(.93)}
+    .name:hover{background:#fff3ec;filter:none}
+  }
   .trust{background:#fff;border-left:6px solid var(--orange);border-radius:8px;padding:10px 12px;margin:12px 0 0;font-size:1rem}
   .warn{background:#fff;border-left:6px solid var(--brown);border-radius:8px;padding:10px 12px;margin:14px 0 20px}
   .back{margin-top:20px}
