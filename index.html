@@ -77,6 +77,10 @@
   .cost{background:#d2c3b0;padding:14px 18px 16px}
   .cost h3{font-size:1.25rem;margin-bottom:6px}
   .cost p{margin:0}
+  .heft{background:#fff;border-top:3px solid var(--brown);padding:16px 18px 18px}
+  .heft h3{font-size:1.25rem;margin-bottom:6px}
+  .heft p{margin:0 0 12px}
+  .heft .btn{margin:0}
   @media (prefers-reduced-motion:no-preference){
     .rolecard{animation:open .3s ease-out}
     @keyframes open{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -111,6 +115,19 @@
     malik:"Das Outfit unseres Büro-Casanovas? Lässig! Er trägt sein Hemd mit hochgekrempelten Ärmeln. Als Accessoires passen eine Sonnenbrille und die Schlüssel für seinen heißgeliebten Wagen perfekt.",
     oscar:"Er trägt eine Jeans, ein lockeres Hemd und eine Krawatte, die schon bessere Tage gesehen hat. Als Vater von zwei Kindern muss es morgens schnell gehen, da landet auch mal ein Marmeladenfleck auf dem Hemd.",
     tobias:"Ein gut sitzendes Hemd, gebügelte Hose, geputzte Schuhe und nicht zu vergessen: Ein Kugelschreiber und ein Block, um direkt alles notieren zu können. Sein Outfit ist so gepflegt, wie er sich das auch von den Kolleg*innen wünschen würde."
+  };
+
+  /* Rollenhefte (PDF) pro Rolle: Pfad oder Link zwischen die Anführungszeichen schreiben.
+     Standard: PDFs in den Ordner "rollenhefte" neben die index.html legen. Leer lassen = Button wird nicht angezeigt. */
+  var ROLLENHEFTE = {
+    heide:"rollenhefte/heide-brendel.pdf",
+    cosima:"rollenhefte/cosima-wagner.pdf",
+    nora:"rollenhefte/nora-knecht.pdf",
+    laila:"rollenhefte/laila-sahin.pdf",
+    kevin:"rollenhefte/kevin-kobsak.pdf",
+    malik:"rollenhefte/malik-nowak.pdf",
+    oscar:"rollenhefte/oscar-muth.pdf",
+    tobias:"rollenhefte/tobias-denk.pdf"
   };
 
   var MENU = [
@@ -254,12 +271,17 @@
     var cost = COSTUMES[r.id]
       ? '<div class="cost"><h3>So könnte dein Outfit aussehen</h3><p>' + esc(COSTUMES[r.id]) + '</p><p class="fine" style="margin:8px 0 0">Das ist nur ein Kostümvorschlag, du bist völlig frei.</p></div>'
       : '';
+    var heft = ROLLENHEFTE[r.id]
+      ? '<div class="heft"><h3>Dein Rollenheft</h3><p>Lies den ersten Teil am besten 2 bis 3 Tage vor dem Abend in Ruhe zu Hause. Er enthält deine Rollenbeschreibung sowie alle Infos zu den Regeln und zum Ablauf der Ermittlungen.</p>' +
+        '<a class="btn" href="' + esc(ROLLENHEFTE[r.id]) + '" target="_blank" rel="noopener">Rollenheft lesen (PDF)</a></div>'
+      : '';
     app.innerHTML =
       '<p style="margin:18px 0 0">Hallo ' + esc(current) + ', das ist deine Rolle:</p>' +
       '<div class="rolecard">' +
         '<img class="photo" src="' + a.img + '" alt="Bild von ' + esc(r.name) + '" style="background:linear-gradient(' + a.bg[0] + ',' + a.bg[1] + ')">' +
         '<div class="rbody"><h2>' + esc(r.name) + '</h2><p class="age">' + r.age + ' Jahre</p><p class="text">' + esc(r.text) + '</p></div>' +
         cost +
+        heft +
       '</div>' +
       '<p class="fine">Merk dir alles gut. Die Rolle bleibt geheim, bis das Spiel beginnt.</p>' +
       '<button id="close">Karte schließen</button>';
